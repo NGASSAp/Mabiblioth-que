@@ -54,7 +54,7 @@ $inscriptions = $stmt_ins->get_result();*/
         }
 
         .bg-custom { 
-            background-color: var(--primary-color) !important; 
+            background-color: var(--primary-color) ; 
         }
 
         .hero-section { 
@@ -140,31 +140,39 @@ $inscriptions = $stmt_ins->get_result();*/
 </head>
 
 <body>
-<ul class="navbar-nav ms-auto align-items-center">
-    <li class="nav-item"><a class="nav-link active" href="index.php">Accueil</a></li>
-    <li class="nav-item"><a class="nav-link" href="books.html">Livres</a></li>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.php">Ma Bibliothèque</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="profile.php">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="book.php">Livres</a></li>
+                    
+                    <?php if(!isset($_SESSION['user_id'])): ?>
+                        <li class="nav-item"><a class="nav-link" href="register.html">Inscription</a></li>
+                        <li class="nav-item"><a class="nav-link fw-bold border border-light rounded px-2" href="login.html">Connexion</a></li>
+                    <?php endif; ?>
+                </ul>
 
-    <?php if(isset($_SESSION['user_id'])): ?>
-        <li class="nav-item ms-lg-3">
-            <div class="d-flex align-items-center bg-white rounded-pill px-3 py-1 shadow-sm">
-                <div class="profile-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold me-2" 
-                     style="width: 35px; height: 35px; border-radius: 50%; font-size: 0.9rem;">
-                    <?php 
-                        // On récupère la 1ère lettre du nom
-                        echo strtoupper(substr($_SESSION['user_name'], 0, 1)); 
-                    ?>
-                </div>
-                <span class="text-dark fw-semibold" style="font-size: 0.9rem;">
-                    <?php echo htmlspecialchars($_SESSION['user_name']); ?>
-                </span>
-                <a href="logout.php" class="ms-3 text-danger text-decoration-none fw-bold" title="Déconnexion">✕</a>
+                <?php if(isset($_SESSION['user_id'])): ?>
+                    <div class="d-flex align-items-center bg-white rounded-pill px-3 py-1 shadow-sm ms-lg-3">
+                        <div class="profile-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold me-2" 
+                            style="width: 35px; height: 35px; border-radius: 50%; font-size: 0.9rem;">
+                            <?php echo strtoupper(substr($_SESSION['user_name'], 0, 1)); ?>
+                        </div>
+                        <span class="text-dark fw-semibold" style="font-size: 0.9rem;">
+                            <?php echo htmlspecialchars($_SESSION['user_name']); ?>
+                        </span>
+                        <a href="logout.php" class="ms-3 text-danger text-decoration-none fw-bold" title="Déconnexion">✕</a>
+                    </div>
+                <?php endif; ?>
             </div>
-        </li>
-    <?php else: ?>
-        <li class="nav-item"><a class="nav-link" href="register.html">Inscription</a></li>
-        <li class="nav-item"><a class="nav-link fw-bold border border-light rounded px-2" href="login.html">Connexion</a></li>
-    <?php endif; ?>
-</ul>
+        </div>
+    </nav>
 
     <main>
         <section class="hero-section">
