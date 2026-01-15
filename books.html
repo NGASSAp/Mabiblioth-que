@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma Bibliothèque - Catalogue</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .search-hero {
+      background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url('images/fond_entête_index.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 80px 0;
+      color: white;
+      border-radius: 15px;
+      margin-bottom: 40px;
+    }
+
+    .search-bar-container {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255,255,255,.2);
+      padding: 10px;
+      border-radius: 50px;
+      backdrop-filter: blur(5px);
+    }
+
+    .book-card {
+      transition: transform .3s, box-shadow .3s;
+      border-radius: 15px;
+      overflow: hidden;
+      height: 100%;
+      background: white;
+    }
+
+    .book-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,.15);
+    }
+
+    .book-card img {
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .availability-badge {
+      font-size: .8rem;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .bg-purple { background-color: #6f42c1; }
+  </style>
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm" style="background-color:#5377dc;">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Ma Bibliothèque</a>
+    <div id="navbarNav" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link active" href="books.html">Livres</a></li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Inscription</a></li>
+        <li class="nav-item"><a class="nav-link fw-bold border border-light rounded px-2" href="login.html">Connexion</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+
+  <div class="search-hero text-center">
+    <h1 class="display-6 fw-bold mb-4">Quel livre voulez-vous ?</h1>
+    <div class="search-bar-container">
+      <form class="d-flex gap-2" onsubmit="return false;">
+        <input type="text" class="form-control" id="search" placeholder="Titre, auteur ou catégorie...">
+        <button class="btn btn-warning fw-bold" type="button">Rechercher</button>
+      </form>
+    </div>
+  </div>
+
+  <h2 class="text-center fw-bold mb-5">CATALOGUE DE LIVRES</h2>
+
+  <div class="row g-4" id="bookList">
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-danger position-absolute m-2">Fantaisie</div>
+        <img src="images/alice au pays des merveilles.jpg" class="w-100" alt="le pays des merveilles">
+        <div class="p-3">
+          <h6 class="fw-bold">Alice aux pays des merveilles</h6>
+          <p class="small text-muted">Lewis Carroll</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-dark position-absolute m-2">Romance pour ado</div>
+        <img src="images/cuero assassino.jpg" class="w-100" alt="Cuero">
+        <div class="p-3">
+          <h6 class="fw-bold">Cuero Assassino</h6>
+          <p class="small text-muted">Hazel Diaz</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-dark position-absolute m-2">Philosophie</div>
+        <img src="images/la vague.jpg" class="w-100" alt="la vague">
+        <div class="p-3">
+          <h6 class="fw-bold">La Vague</h6>
+          <p class="small text-muted">Todd Strasser</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-dark position-absolute m-2">BD</div>
+        <img src="images/chatgay.jpg" class="w-100" alt="la vague">
+        <div class="p-3">
+          <h6 class="fw-bold">Pourquoi mon chat est gay</h6>
+          <p class="small text-muted">Leo Talano</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+<div class="row g-4" id="bookList">
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-danger position-absolute m-2">Romance</div>
+        <img src="images/heritiersilence.jpg" class="w-100" alt="le pays des merveilles">
+        <div class="p-3">
+          <h6 class="fw-bold">Les héritiers du silence</h6>
+          <p class="small text-muted">Alan Retman</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-dark position-absolute m-2">Romance pour ado</div>
+        <img src="images/trop long.jpg" class="w-100" alt="Cuero">
+        <div class="p-3">
+          <h6 class="fw-bold">Trop long</h6>
+          <p class="small text-muted">I.A. DICE</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-dark position-absolute m-2">Sociologie</div>
+        <img src="images/la preuve.jpg" class="w-100" alt="la vague">
+        <div class="p-3">
+          <h6 class="fw-bold">La Preuve</h6>
+          <p class="small text-muted">Stephan Allix</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-danger position-absolute m-2">Romance pour ado</div>
+        <img src="images/trop intense.jpg" class="w-100" alt="le pays des merveilles">
+        <div class="p-3">
+          <h6 class="fw-bold">Trop intense</h6>
+          <p class="small text-muted">I.A. DICE</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+</div>
+
+<div class="row g-4" id="bookList">
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-danger position-absolute m-2">Romance pour ado</div>
+        <img src="images/téléchargement (1).jpg" class="w-100" alt="le pays des merveilles">
+        <div class="p-3">
+          <h6 class="fw-bold">Dynastie Harriston</h6>
+          <p class="small text-muted">Nannou AD</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-dark position-absolute m-2">Romance pour ado</div>
+        <img src="images/trop inaceptable.jpg" class="w-100" alt="Cuero">
+        <div class="p-3">
+          <h6 class="fw-bold">Trop inacceptable</h6>
+          <p class="small text-muted">I.A. DICE</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-dark position-absolute m-2">Sociologie</div>
+        <img src="images/la preuve.jpg" class="w-100" alt="la vague">
+        <div class="p-3">
+          <h6 class="fw-bold">La Preuve</h6>
+          <p class="small text-muted">Stephan Allix</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-danger position-absolute m-2">Romance pour ado</div>
+        <img src="images/trop dur.jpg" class="w-100" alt="le pays des merveilles">
+        <div class="p-3">
+          <h6 class="fw-bold">Trop dur</h6>
+          <p class="small text-muted">I.A. DICE</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+</div>
+
+<div class="row g-4" id="bookList">
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-danger position-absolute m-2">Comédie</div>
+        <img src="images/oubliés.jpg" class="w-100" alt="le pays des merveilles">
+        <div class="p-3">
+          <h6 class="fw-bold">Les grandes oubliées</h6>
+          <p class="small text-muted">Titiou Lecoq</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-dark position-absolute m-2">Romance pour ado</div>
+        <img src="images/leonid.jpg" class="w-100" alt="Cuero">
+        <div class="p-3">
+          <h6 class="fw-bold">Leonid Petrov</h6>
+          <p class="small text-muted">Nannou AD</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-dark position-absolute m-2">Histoire</div>
+        <img src="images/prisonnier.jpg" class="w-100" alt="la vague">
+        <div class="p-3">
+          <h6 class="fw-bold">Le journal d'un prisonnier</h6>
+          <p class="small text-muted">Nicolas Sarkozy</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 book-item">
+      <div class="book-card shadow-sm">
+        <div class="badge bg-danger position-absolute m-2">Romance pour ado</div>
+        <img src="images/trop gentil.jpg" class="w-100" alt="le pays des merveilles">
+        <div class="p-3">
+          <h6 class="fw-bold">Trop gentil</h6>
+          <p class="small text-muted">I.A. DICE</p>
+          <span class="availability-badge bg-success-subtle text-success border border-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+
+</div>
+
+</main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(document).ready(function() { 
+    // Filtrage des livres
+    $('#search').on('keyup', function() { 
+        var value = $(this).val().toLowerCase(); 
+        
+        $('.book-item').each(function() {
+            // On regarde si le texte de la carte contient la recherche
+            var match = $(this).text().toLowerCase().indexOf(value) > -1;
+            // On affiche (true) ou on cache (false)
+            $(this).toggle(match);
+        }); 
+    }); 
+});
+</script>
+
+</body>
+</html>
