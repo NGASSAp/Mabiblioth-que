@@ -8,7 +8,8 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $conn = new mysqli("localhost", "root", "", "mabibliotheque");
-if ($conn->connect_error) die("Erreur de connexion à la base : " . $conn->connect_error);
+if ($conn->connect_error) 
+    die("Erreur de connexion à la base : " . $conn->connect_error);
 
 // 3. Déconnexion si le bouton est cliqué
 if (isset($_POST['logout'])) {
@@ -26,17 +27,6 @@ $stmt->execute();
 $user = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
-// 5. Récupération des inscriptions avec la JOINTURE (JOIN)
-// On récupère le titre, la date et le lieu depuis 'events' en passant par 'registrations'
-/*$sql_inscriptions = "SELECT e.title, e.date, e.location 
-                     FROM events e
-                     JOIN registrations r ON e.id = r.event_id 
-                     WHERE r.user_id = ?";
-
-$stmt_ins = $conn->prepare($sql_inscriptions);
-$stmt_ins->bind_param("i", $user_id);
-$stmt_ins->execute();
-$inscriptions = $stmt_ins->get_result();*/
 ?>
 
 
@@ -159,7 +149,7 @@ $inscriptions = $stmt_ins->get_result();*/
                 </ul>
 
                 <?php if(isset($_SESSION['user_id'])): ?>
-                    <div class="d-flex align-items-center bg-white rounded-pill px-3 py-1 shadow-sm ms-lg-3">
+                    <div class="d-flex align-items-center bg-blue rounded-pill px-3 py-1 shadow-sm ms-lg-3">
                         <div class="profile-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold me-2" 
                             style="width: 35px; height: 35px; border-radius: 50%; font-size: 0.9rem;">
                             <?php echo strtoupper(substr($_SESSION['user_name'], 0, 1)); ?>
@@ -312,7 +302,7 @@ $inscriptions = $stmt_ins->get_result();*/
                             <h5 class="fw-bold">Espace Jeux & Détente</h5>
                             <p class="text-muted">Des jeux de société aux consoles de dernière génération pour une pause bien méritée.</p>
                         </div>
-                    </div>
+                    </div> 
 
                 </div>
             </div>
